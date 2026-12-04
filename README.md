@@ -41,16 +41,19 @@
 Источник: Inside Airbnb Лондон снимок за март 2026   
 Файл: s3://mlops26-course-bucket/prepared/train.csv  
 
-    ```python
+    ```
     S3_BUCKET = "mlops26-course-bucket"
     S3_KEY = "prepared/train.csv"
       ```
+      
 ## Ключи доступа 
 необходимо создать в корне репозитория файл secretkeys.py с двумя переменными    
-    ```python
+   
+    ```
     KEY_ID = "..."
     ACCESS_KEY = "..."
     ```
+    
 Файл прописан в .gitignore
 
 ## Переменные окружения 
