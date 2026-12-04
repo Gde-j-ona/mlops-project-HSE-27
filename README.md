@@ -23,17 +23,17 @@
 
 ## Структура репозитория 
 
-├── .github/workflows/    # Пайплайны автоматического тестирования (CI)
-├── notebooks/            # Исследовательские Jupyter-ноутбуки (01_training, 02_pipeline, 03_mlflow)
-├── tests/                # Модульные и интеграционные тесты (pytest)
-├── train.py              # Скрипт пакетного обучения модели
-├── main.py               # Веб-приложение FastAPI
-├── app.py                # Дашборд аналитики на Streamlit
-├── Dockerfile.train      # Инструкция сборки контейнера обучения
-├── Dockerfile.api        # Инструкция сборки контейнера API
-├── compose.yaml          # Конфигурация запуска Docker Compose
-├── requirements.txt      # Список Python-зависимостей
-└── README.md             # Документация проекта
+ ├── .github/workflows/    # Пайплайны автоматического тестирования (CI)
+ ├── notebooks/            # Исследовательские Jupyter-ноутбуки (01_training, 02_pipeline, 03_mlflow)
+ ├── tests/                # Модульные и интеграционные тесты (pytest)
+ ├── train.py              # Скрипт пакетного обучения модели
+ ├── main.py               # Веб-приложение FastAPI
+ ├── app.py                # Дашборд аналитики на Streamlit
+ ├── Dockerfile.train      # Инструкция сборки контейнера обучения
+ ├── Dockerfile.api        # Инструкция сборки контейнера API
+ ├── compose.yaml          # Конфигурация запуска Docker Compose
+ ├── requirements.txt      # Список Python-зависимостей
+ └── README.md             # Документация проекта
 
 ## Данные
 Источник: Inside Airbnb Лондон снимок за март 2026 
