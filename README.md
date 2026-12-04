@@ -38,12 +38,13 @@
 ```
 
 ## Данные
-Источник: Inside Airbnb Лондон снимок за март 2026 
-Файл: s3://mlops26-course-bucket/prepared/train.csv 
- 
-* S3_BUCKET = "mlops26-course-bucket"
-* S3_KEY = "prepared/train.csv"
+Источник: Inside Airbnb Лондон снимок за март 2026   
+Файл: s3://mlops26-course-bucket/prepared/train.csv  
 
+    ```python
+    S3_BUCKET = "mlops26-course-bucket"
+    S3_KEY = "prepared/train.csv"
+      ```
 ## Ключи доступа 
 необходимо создать в корне репозитория файл secretkeys.py с двумя переменными    
     ```python
@@ -54,9 +55,9 @@
 
 ## Переменные окружения 
 Для работы с S3 необходимы ключи:
-* `AWS_ACCESS_KEY_ID`
-* `AWS_SECRET_ACCESS_KEY`
-* `S3_ENDPOINT_URL` 
+  * `AWS_ACCESS_KEY_ID`  
+  * `AWS_SECRET_ACCESS_KEY`  
+  * `S3_ENDPOINT_URL`  
 
 ## Установка зависимостей
 ```bash
