@@ -23,7 +23,7 @@
 
 ## Структура репозитория 
 ```text
- .
+.
  ├── .github/workflows/    # Пайплайны автоматического тестирования (CI)
  ├── notebooks/            # Исследовательские Jupyter-ноутбуки (01_training, 02_pipeline, 03_mlflow)
  ├── tests/                # Модульные и интеграционные тесты (pytest)
@@ -40,26 +40,24 @@
 ## Данные
 Источник: Inside Airbnb Лондон снимок за март 2026   
 Файл: s3://mlops26-course-bucket/prepared/train.csv  
-
-    ```
-    S3_BUCKET = "mlops26-course-bucket"
-    S3_KEY = "prepared/train.csv"
-      ```
+```
+S3_BUCKET = "mlops26-course-bucket"
+S3_KEY = "prepared/train.csv"
+S3_ENDPOINT_URL=https://storage.yandexcloud.net
+```
       
-## Ключи доступа 
-необходимо создать в корне репозитория файл secretkeys.py с двумя переменными    
-   
-    ```
+## Ключи доступа прописаны в переменных окружения
+необходимо создать в корне репозитория файл .env с двумя переменными    
+
     KEY_ID = "..."
-    ACCESS_KEY = "..."
-    ```
+    ACCESS_KEY= "..."
     
-Файл прописан в .gitignore
+Файл прописан в .gitignore, для удобства туда же прописаны и S3_BUCKET, S3_KEY, S3_ENDPOINT_URL 
 
 ## Переменные окружения 
 Для работы с S3 необходимы ключи:
-  * `AWS_ACCESS_KEY_ID`  
   * `AWS_SECRET_ACCESS_KEY`  
+  * `AWS_ACCESS_KEY_ID`  
   * `S3_ENDPOINT_URL`  
 
 ## Установка зависимостей
@@ -70,7 +68,6 @@ pip install -r requirements.txt
 ## Запуск контейнеров через Docker Compose 
 
 (ДЗ2 Заполним позже)
-## Запуск авто-тестов
 ## MLflow
 ## Тесты
 ## CI
