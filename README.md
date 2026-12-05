@@ -25,16 +25,22 @@
 ```text
 .
  ├── .github/workflows/    # Пайплайны автоматического тестирования (CI)
- ├── notebooks/            # Исследовательские Jupyter-ноутбуки (01_training, 02_pipeline, 03_mlflow)
- ├── tests/                # Модульные и интеграционные тесты (pytest)
- ├── train.py              # Скрипт пакетного обучения модели
- ├── main.py               # Веб-приложение FastAPI
- ├── app.py                # Дашборд аналитики на Streamlit
- ├── Dockerfile.train      # Инструкция сборки контейнера обучения
- ├── Dockerfile.api        # Инструкция сборки контейнера API
- ├── compose.yaml          # Конфигурация запуска Docker Compose
- ├── requirements.txt      # Список Python-зависимостей
- └── README.md             # Документация проекта
+ ├── notebooks/            
+ │   ├── 01_training.ipynb   # Исследовательский анализ данных (EDA) и базовое обучение
+ │   └── 02_pipeline.ipynb   # Воспроизводимый sklearn.Pipeline, сплит 60/20/20 и сохранение model.pkl
+ ├── artifacts/              # Директория для сохраненных артефактов (создается автоматически)
+ │   └── model.pkl           # Обученный пайплайн с моделью LinearRegression
+ ├── .env.example            # Шаблон конфигурации переменных окружения 
+ ├── tests/                  # Модульные и интеграционные тесты (pytest)
+ ├── train.py                # Скрипт пакетного обучения модели
+ ├── main.py                 # Веб-приложение FastAPI
+ ├── app.py                  # Дашборд аналитики на Streamlit
+ ├── Dockerfile.train        # Инструкция сборки контейнера обучения
+ ├── Dockerfile.api          # Инструкция сборки контейнера API
+ ├── compose.yaml            # Конфигурация запуска Docker Compose
+ ├── .gitignore              # Список исключений для Git (секреты, артефакты, виртуальное окружение)
+ ├── requirements.txt        # Список Python-зависимостей
+ └── README.md               # Документация проекта
 ```
 
 ## Данные
@@ -47,18 +53,27 @@ S3_ENDPOINT_URL=https://storage.yandexcloud.net
 ```
       
 ## Ключи доступа прописаны в переменных окружения
-необходимо создать в корне репозитория файл .env с двумя переменными    
+необходимо создать в корне репозитория файл .env с переменными    
 
     KEY_ID = "..."
     ACCESS_KEY= "..."
     
-Файл прописан в .gitignore, для удобства туда же прописаны и S3_BUCKET, S3_KEY, S3_ENDPOINT_URL 
+Файл прописан в .gitignore, для удобства туда же прописаны и S3_BUCKET, S3_KEY, S3_ENDPOINT_URL  
+
+см. пример в .env.example
 
 ## Переменные окружения 
 Для работы с S3 необходимы ключи:
   * `AWS_SECRET_ACCESS_KEY`  
   * `AWS_ACCESS_KEY_ID`  
-  * `S3_ENDPOINT_URL`  
+  * `S3_ENDPOINT_URL`
+
+## Ноутбуки
+
+* 01_training.ipynb:   чтение данных, EDA, линейная регрессия
+* 02_pipeline.ipynb:   объединение в Pipeline (ColumnTransformer + модель), сохранение в artifacts/model.pkl, проверка и  финальная оценка на test
+* 03_mlflow.ipynb:     *планируется во второй части ДЗ*
+
 
 ## Установка зависимостей
 ```bash
@@ -67,7 +82,7 @@ pip install -r requirements.txt
  
 ## Запуск контейнеров через Docker Compose 
 
-(ДЗ2 Заполним позже)
+*планируется во второй части ДЗ:*
 ## MLflow
 ## Тесты
 ## CI

@@ -223,3 +223,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data & model artifacts
+data/
+artifacts/
+*.pkl
+*.joblib
+*.csv
+*.parquet
+
+# MLflow local tracking
+mlruns/
+mlartifacts/
+
+# Extra local env variants
+.env.*
+!.env.example
