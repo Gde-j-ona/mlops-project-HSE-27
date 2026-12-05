@@ -1,0 +1,11 @@
+name: mlops-project
+
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file:
+      - .env
+    volumes:
+      - ./artifacts:/app/artifacts
