@@ -58,7 +58,14 @@ S3_ENDPOINT_URL=https://storage.yandexcloud.net
 Для работы с S3 необходимы ключи:
   * `AWS_SECRET_ACCESS_KEY`  
   * `AWS_ACCESS_KEY_ID`  
-  * `S3_ENDPOINT_URL`  
+  * `S3_ENDPOINT_URL`
+
+## Ноутбуки
+
+* 01_training.ipynb:   чтение данных, EDA, линейная регрессия
+* 02_pipeline.ipynb:   объединение в Pipeline (ColumnTransformer + модель), сохранение в artifacts/model.pkl, проверка и  финальная оценка на test
+* 03_mlflow.ipynb:     *планируется во второй части ДЗ*
+
 
 ## Установка зависимостей
 ```bash
@@ -67,7 +74,7 @@ pip install -r requirements.txt
  
 ## Запуск контейнеров через Docker Compose 
 
-(ДЗ2 Заполним позже)
+*планируется во второй части ДЗ:*
 ## MLflow
 ## Тесты
 ## CI
