@@ -5,10 +5,15 @@
 
 ## Задача
 
-Регрессия: ___    
-Модель: ___  
+ДЗ_1
+Регрессия: логистическая регрессия    
+Модель: LinearRegression (baseline)  
 Метрики: MAE, RMSE, R2.  
 
+ДЗ_2
+Регрессия: *выбирается по метрикам в эеспериментах*  
+Модель: *выбирается по метрикам в эеспериментах*  
+Метрики: MAE, RMSE, R2. 
 
 ## Архитектура и компоненты проекта
 
@@ -81,6 +86,60 @@ pip install -r requirements.txt
 ```
  
 ## Запуск контейнеров через Docker Compose 
+Запуск всего пайплайна выполняется одной командой из корневой папки проекта:
+```bash
+docker compose up --build
+```
+**Что происходит при запуске:**
+
+    Сервис train:
+        Скачивает датасет из S3.
+        Делит выборку (60/20/20) с сохранением групп по listing_id.
+        Обучает Scikit-Learn Pipeline (Linear Regression + Preprocessor).
+        Сохраняет артефакт model.pkl в общий Docker Volume ./artifacts.
+        Успешно завершает работу с кодом 0.
+    Сервис api:
+        Запускается только после успешного завершения train (condition: service_completed_successfully).
+        Загружает model.pkl из общего Volume.
+        Поднимает Uvicorn-сервер на порту 8000.
+
+**Пример использования API**  
+Сервис доступен по адресу: http://localhost:8000  
+Документация Swagger UI: http://localhost:8000/docs
+
+1. Проверка работоспособности (GET /)
+```bash
+curl http://localhost:8000/
+```
+2. Запрос на предсказание (POST /predict)   
+Пример с помощью cURL (Linux / macOS / Git Bash):
+```
+curl -X 'POST' \
+  'http://localhost:8000/predict' \
+  -H 'Content-Type: application/json' \
+  -d '{
+   "latitude": 51.5074,
+  "longitude": -0.1278,
+  "accommodates": 2,
+  "bathrooms": 1,
+  "bedrooms": 1,
+  "beds": 1,
+  "minimum_nights": 2,
+  "neighbourhood_cleansed": "Westminster",
+  "room_type": "Entire home/apt",
+  "property_type": "Entire rental unit"
+}'
+```
+
+Пример ответа от сервера (200 OK):
+```
+{
+  "prediction": 299.09,
+  "currency": "GBP"
+}
+```
+
+
 
 *планируется во второй части ДЗ:*
 ## MLflow
