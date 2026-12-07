@@ -9,6 +9,7 @@ services:
       - .env
     volumes:
       - ./artifacts:/app/artifacts
+      - ./data:/app/data
 
   api:
     build:

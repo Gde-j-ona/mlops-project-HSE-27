@@ -239,3 +239,7 @@ mlartifacts/
 # Extra local env variants
 .env.*
 !.env.example
+
+# Локальные данные
+data/
+
