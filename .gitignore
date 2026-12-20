@@ -243,3 +243,13 @@ mlartifacts/
 # Локальные данные
 data/
 
+
+.ipynb_checkpoints/
+__pycache__/
+mlruns/
+mlflow.db
+artifacts/
+*.docx
+*.pdf
+Untitled.ipynb
+.env
