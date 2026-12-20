@@ -39,6 +39,6 @@ jobs:
 
       - name: Запуск unit-тестов
         env:
-          PYTHONPATH: .
+          PYTHONPATH: scripts:.
         run: |
           pytest -vv
