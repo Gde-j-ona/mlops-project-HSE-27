@@ -3,7 +3,6 @@ from pathlib import Path
 import pickle
 
 from fastapi import FastAPI, HTTPException
-import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
 
@@ -26,9 +25,7 @@ async def lifespan(app: FastAPI):
     with open(MODEL_PATH, "rb") as f:
         model_pipeline = pickle.load(f)
 
-    print(
-        f"Успешно загружена обученная модель из {MODEL_PATH.resolve()}"
-    )
+    print(f"Успешно загружена обученная модель из {MODEL_PATH.resolve()}")
     yield
 
 
@@ -40,18 +37,18 @@ app = FastAPI(
 )
 
 
-# Схема входных данных для Pydantic
+# Схема входных данных для Pydantic V2 (используем examples в виде списка)
 class ListingFeatures(BaseModel):
-    latitude: float = Field(..., example=51.5074)
-    longitude: float = Field(..., example=-0.1278)
-    accommodates: int = Field(..., example=2)
-    bathrooms: float = Field(..., example=1.0)
-    bedrooms: float = Field(..., example=1.0)
-    beds: float = Field(..., example=1.0)
-    minimum_nights: int = Field(..., example=2)
-    neighbourhood_cleansed: str = Field(..., example="Westminster")
-    room_type: str = Field(..., example="Entire home/apt")
-    property_type: str = Field(..., example="Entire rental unit")
+    latitude: float = Field(..., examples=[55.75])
+    longitude: float = Field(..., examples=[37.61])
+    accommodates: int = Field(..., examples=[2])
+    bathrooms: float = Field(..., examples=[1.0])
+    bedrooms: float = Field(..., examples=[1.0])
+    beds: float = Field(..., examples=[1.0])
+    minimum_nights: int = Field(..., examples=[2])
+    neighbourhood_cleansed: str = Field(..., examples=["Center"])
+    room_type: str = Field(..., examples=["Entire home/apt"])
+    property_type: str = Field(..., examples=["Apartment"])
 
 
 @app.get("/")
