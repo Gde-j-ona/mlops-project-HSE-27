@@ -1,0 +1,44 @@
+name: Run Pytest CI
+
+on:
+  push:
+    branches: [ "main", "master", "feature/*" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Чтение репозитория (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Установка Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest httpx
+
+      - name: Создание структуры папок и генерация тестовых данных (10 строк + 3 даты snapshot_date)
+        run: |
+          mkdir -p data/prepared
+          mkdir -p artifacts
+          python -c "import pandas as pd; n = 10; df = pd.DataFrame({'listing_id': list(range(1, n + 1)), 'price': [100.0 + i * 10 for i in range(n)], 'snapshot_date': ['2024-01-01' if i % 3 == 0 else '2024-01-02' if i % 3 == 1 else '2024-01-03' for i in range(n)], 'room_type': ['Private room' if i % 2 == 0 else 'Entire home/apt' for i in range(n)], 'neighbourhood_cleansed': ['Center' if i % 3 == 0 else 'North' if i % 3 == 1 else 'South' for i in range(n)], 'property_type': ['Apartment' if i % 2 == 0 else 'House' for i in range(n)], 'accommodates': [2 + (i % 4) for i in range(n)], 'bathrooms': [1.0 + (i % 2) * 0.5 for i in range(n)], 'bedrooms': [1 + (i % 3) for i in range(n)], 'beds': [1 + (i % 3) for i in range(n)], 'minimum_nights': [1 + (i % 5) for i in range(n)], 'latitude': [55.75 + i * 0.01 for i in range(n)], 'longitude': [37.61 + i * 0.01 for i in range(n)]}); df.to_csv('data/prepared/listings.csv', index=False); df.to_csv('data/prepared/train.csv', index=False)"
+
+      - name: Обучение модели
+        run: |
+          python scripts/train.py
+          cp artifacts/model.pkl model.pkl || true
+
+      - name: Запуск unit-тестов
+        env:
+          PYTHONPATH: scripts:.
+        run: |
+          pytest -vv

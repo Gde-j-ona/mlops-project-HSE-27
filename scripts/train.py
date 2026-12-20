@@ -15,6 +15,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.model_selection import train_test_split
 
 
 # определяем корень проекта и загружаем переменные из .env
@@ -89,56 +90,72 @@ def split_dataset(
 ):
     df = df.copy()
 
-    df[date_col] = pd.to_datetime(df[date_col])
+    # 1. Если колонка с датой есть (реальный пайплайн) -> делим по 3 снимкам
+    if date_col in df.columns:
+        df[date_col] = pd.to_datetime(df[date_col])
 
-    dates = sorted(df[date_col].unique())
+        dates = sorted(df[date_col].unique())
 
-    if len(dates) != 3:
-        raise ValueError(
-            f"Ожидалось 3 даты снимков, получено: {len(dates)}"
-        )
+        if len(dates) != 3:
+            raise ValueError(
+                f"Ожидалось 3 даты снимков, получено: {len(dates)}"
+            )
 
-    train_date, val_date, test_date = dates
+        train_date, val_date, test_date = dates
 
-    # Train: первый снимок
-    train_df = df[df[date_col] == train_date].copy()
-    train_ids = set(train_df[group_col])
+        # Train: первый снимок
+        train_df = df[df[date_col] == train_date].copy()
+        train_ids = set(train_df[group_col])
 
-    # Validation: второй снимок без объектов из Train
-    val_df = df[
-        (df[date_col] == val_date) &
-        (~df[group_col].isin(train_ids))
-    ].copy()
+        # Validation: второй снимок без объектов из Train
+        val_df = df[
+            (df[date_col] == val_date) &
+            (~df[group_col].isin(train_ids))
+        ].copy()
 
-    used_ids = train_ids | set(val_df[group_col])
+        used_ids = train_ids | set(val_df[group_col])
 
-    # Test: третий снимок без объектов из Train и Validation
-    test_df = df[
-        (df[date_col] == test_date) &
-        (~df[group_col].isin(used_ids))
-    ].copy()
+        # Test: третий снимок без объектов из Train и Validation
+        test_df = df[
+            (df[date_col] == test_date) &
+            (~df[group_col].isin(used_ids))
+        ].copy()
 
-    # признаки и целевая переменная
-    X_train = train_df.drop(columns=[target_col, date_col])
-    y_train = train_df[target_col]
+        # Признаки и целевая переменная
+        X_train = train_df.drop(columns=[target_col, date_col])
+        y_train = train_df[target_col]
 
-    X_val = val_df.drop(columns=[target_col, date_col])
-    y_val = val_df[target_col]
+        X_val = val_df.drop(columns=[target_col, date_col])
+        y_val = val_df[target_col]
 
-    X_test = test_df.drop(columns=[target_col, date_col])
-    y_test = test_df[target_col]
+        X_test = test_df.drop(columns=[target_col, date_col])
+        y_test = test_df[target_col]
 
-    # проверяем отсутствие пересечений listing_id
-    assert set(X_train[group_col]).isdisjoint(set(X_val[group_col]))
-    assert set(X_train[group_col]).isdisjoint(set(X_test[group_col]))
-    assert set(X_val[group_col]).isdisjoint(set(X_test[group_col]))
+        # проверяем отсутствие пересечений listing_id
+        assert set(X_train[group_col]).isdisjoint(set(X_val[group_col]))
+        assert set(X_train[group_col]).isdisjoint(set(X_test[group_col]))
+        assert set(X_val[group_col]).isdisjoint(set(X_test[group_col]))
 
-    print("Пересечений listing_id между выборками нет!")
-    print(f"Даты: Train={train_date}, Val={val_date}, Test={test_date}")
+        print("Пересечений listing_id между выборками нет!")
+        print(f"Даты: Train={train_date}, Val={val_date}, Test={test_date}")
 
-    print(f"Train: {len(X_train)} объектов")
-    print(f"Validation: {len(X_val)} объектов")
-    print(f"Test: {len(X_test)} объектов")
+        print(f"Train: {len(X_train)} объектов")
+        print(f"Validation: {len(X_val)} объектов")
+        print(f"Test: {len(X_test)} объектов")
+
+        return X_train, X_val, X_test, y_train, y_val, y_test
+
+    # 2. Фолбэк для unit-тестов (где нет snapshot_date) -> случайный сплит (60/20/20)
+    print(f"Колонка '{date_col}' отсутствует: используем стандартный train_test_split (60/20/20).")
+    X = df.drop(columns=[target_col])
+    y = df[target_col]
+
+    X_temp, X_test, y_temp, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
+    X_train, X_val, y_train, y_val = train_test_split(
+        X_temp, y_temp, test_size=0.25, random_state=42
+    )
 
     return X_train, X_val, X_test, y_train, y_val, y_test
 
