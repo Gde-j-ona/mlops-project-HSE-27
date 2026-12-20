@@ -28,7 +28,7 @@ jobs:
 
       - name: Обучение модели и создание artifacts/model.pkl
         run: |
-          python train.py
+          python scripts/train.py
 
       - name: Запуск unit-тестов
         run: |
